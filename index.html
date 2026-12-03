@@ -91,6 +91,7 @@
       rel="stylesheet"
     />
 
+
     <!-- Preload Critical CSS -->
     <link rel="preload" href="styles/style.css" as="style" />
 
@@ -867,6 +868,15 @@
         </p>
       </section>
 
+      <!-- GitHub Activity -->
+      <section class="container section-spacing">
+        <h2 class="section-title">GitHub <span class="accent">Activity</span></h2>
+        <p class="section-tagline">Contribution history — last year.</p>
+        <div class="github-calendar-wrap">
+          <div class="calendar"><div class="gh-shimmer"><div class="gh-shimmer-row"><div class="gh-shimmer-label"></div><div class="gh-shimmer-blocks"><div class="gh-shimmer-col" style="--d:0s"></div><div class="gh-shimmer-col" style="--d:.04s"></div><div class="gh-shimmer-col" style="--d:.08s"></div><div class="gh-shimmer-col" style="--d:.12s"></div><div class="gh-shimmer-col" style="--d:.16s"></div><div class="gh-shimmer-col" style="--d:.2s"></div><div class="gh-shimmer-col" style="--d:.24s"></div><div class="gh-shimmer-col" style="--d:.28s"></div><div class="gh-shimmer-col" style="--d:.32s"></div><div class="gh-shimmer-col" style="--d:.36s"></div><div class="gh-shimmer-col" style="--d:.4s"></div><div class="gh-shimmer-col" style="--d:.44s"></div><div class="gh-shimmer-col" style="--d:.48s"></div><div class="gh-shimmer-col" style="--d:.52s"></div><div class="gh-shimmer-col" style="--d:.56s"></div><div class="gh-shimmer-col" style="--d:.6s"></div><div class="gh-shimmer-col" style="--d:.64s"></div><div class="gh-shimmer-col" style="--d:.68s"></div><div class="gh-shimmer-col" style="--d:.72s"></div><div class="gh-shimmer-col" style="--d:.76s"></div><div class="gh-shimmer-col" style="--d:.8s"></div><div class="gh-shimmer-col" style="--d:.84s"></div><div class="gh-shimmer-col" style="--d:.88s"></div><div class="gh-shimmer-col" style="--d:.92s"></div><div class="gh-shimmer-col" style="--d:.96s"></div><div class="gh-shimmer-col" style="--d:1s"></div><div class="gh-shimmer-col" style="--d:1.04s"></div><div class="gh-shimmer-col" style="--d:1.08s"></div><div class="gh-shimmer-col" style="--d:1.12s"></div><div class="gh-shimmer-col" style="--d:1.16s"></div><div class="gh-shimmer-col" style="--d:1.2s"></div><div class="gh-shimmer-col" style="--d:1.24s"></div><div class="gh-shimmer-col" style="--d:1.28s"></div><div class="gh-shimmer-col" style="--d:1.32s"></div><div class="gh-shimmer-col" style="--d:1.36s"></div><div class="gh-shimmer-col" style="--d:1.4s"></div><div class="gh-shimmer-col" style="--d:1.44s"></div><div class="gh-shimmer-col" style="--d:1.48s"></div><div class="gh-shimmer-col" style="--d:1.52s"></div><div class="gh-shimmer-col" style="--d:1.56s"></div><div class="gh-shimmer-col" style="--d:1.6s"></div><div class="gh-shimmer-col" style="--d:1.64s"></div><div class="gh-shimmer-col" style="--d:1.68s"></div><div class="gh-shimmer-col" style="--d:1.72s"></div><div class="gh-shimmer-col" style="--d:1.76s"></div><div class="gh-shimmer-col" style="--d:1.8s"></div><div class="gh-shimmer-col" style="--d:1.84s"></div><div class="gh-shimmer-col" style="--d:1.88s"></div><div class="gh-shimmer-col" style="--d:1.92s"></div><div class="gh-shimmer-col" style="--d:1.96s"></div><div class="gh-shimmer-col" style="--d:2s"></div><div class="gh-shimmer-col" style="--d:2.04s"></div><div class="gh-shimmer-col" style="--d:2.08s"></div></div></div></div></div>
+        </div>
+      </section>
+
       <!-- Tech Stack -->
       <section class="section-spacing tech-stack-section">
         <div class="container">
@@ -1305,6 +1315,83 @@
       document.addEventListener("DOMContentLoaded", function () {
         lucide.createIcons();
       });
+    </script>
+    <script>
+    (async function ghHeatmap() {
+      const cal = document.querySelector('.calendar');
+      if (!cal) return;
+      const LEVELS = [
+        'rgba(17,17,17,0.08)',
+        'rgba(235,29,37,0.22)',
+        'rgba(235,29,37,0.46)',
+        'rgba(235,29,37,0.72)',
+        '#eb1d25'
+      ];
+      const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+      const C = 11, G = 3; // cell size, gap
+      try {
+        const res = await fetch('https://github-contributions-api.jogruber.de/v4/ravikovind?y=last');
+        const { contributions, total } = await res.json();
+        // Pad so grid starts on Sunday
+        const startDay = new Date(contributions[0].date).getDay();
+        const padded = Array(startDay).fill(null).concat(contributions);
+        // Group into weeks
+        const weeks = [];
+        for (let i = 0; i < padded.length; i += 7) weeks.push(padded.slice(i, i + 7));
+        // Month label positions
+        const monthPos = [];
+        weeks.forEach((week, wi) => {
+          week.forEach(d => {
+            if (!d) return;
+            const dt = new Date(d.date);
+            if (dt.getDate() <= 7 && !monthPos.find(m => m.month === dt.getMonth()))
+              monthPos.push({ month: dt.getMonth(), wi });
+          });
+        });
+        const totalW = weeks.length * (C + G) - G;
+        const dayLabelW = 24;
+        // Build HTML
+        let h = '<div style="font-family:\'Saira\',sans-serif;font-size:10px;"><div style="overflow-x:auto;">';
+        // Month labels row
+        h += `<div style="margin-left:${dayLabelW + G}px;position:relative;height:16px;width:${totalW}px;margin-bottom:4px;">`;
+        monthPos.forEach(({ month, wi }) => {
+          h += `<span style="position:absolute;left:${wi*(C+G)}px;color:rgba(17,17,17,0.45);white-space:nowrap;">${MONTHS[month]}</span>`;
+        });
+        h += '</div>';
+        // Grid row
+        h += `<div style="display:flex;gap:${G}px;align-items:flex-start;">`;
+        // Day labels
+        h += `<div style="display:flex;flex-direction:column;gap:${G}px;width:${dayLabelW}px;flex-shrink:0;">`;
+        DAYS.forEach((d, i) => {
+          const show = i === 1 || i === 3 || i === 5;
+          h += `<div style="height:${C}px;line-height:${C}px;text-align:right;color:rgba(17,17,17,0.4);font-size:9px;">${show ? d : ''}</div>`;
+        });
+        h += '</div>';
+        // Week columns
+        weeks.forEach(week => {
+          h += `<div style="display:flex;flex-direction:column;gap:${G}px;">`;
+          for (let i = 0; i < 7; i++) {
+            const d = week[i];
+            const bg = d ? LEVELS[d.level] : 'transparent';
+            const tip = d ? `${d.date}: ${d.count} contribution${d.count !== 1 ? 's' : ''}` : '';
+            h += `<div style="width:${C}px;height:${C}px;border-radius:2px;background:${bg};cursor:${d ? 'default' : 'default'};" title="${tip}"></div>`;
+          }
+          h += '</div>';
+        });
+        h += '</div>'; // grid
+        h += '</div>'; // scroll wrapper
+        // Total — outside the scroll area so it stays fixed
+        h += `<div style="margin-top:12px;text-align:right;color:rgba(17,17,17,0.45);font-size:11px;"><span style="color:#eb1d25;font-weight:700;">${total.lastYear}</span> contributions in the last year</div>`;
+        h += '</div>';
+        cal.innerHTML = h;
+        // Scroll inner div to show the most recent (rightmost) weeks
+        const scrollDiv = cal.querySelector('div[style*="overflow-x"]');
+        if (scrollDiv) scrollDiv.scrollLeft = scrollDiv.scrollWidth;
+      } catch(e) {
+        cal.innerHTML = '';
+      }
+    })();
     </script>
   </body>
 </html>

@@ -2441,6 +2441,49 @@ code {
     }
 }
 
+/* GitHub Calendar Shimmer */
+@keyframes gh-shimmer-wave {
+    0%   { opacity: 0.35; }
+    50%  { opacity: 0.7; }
+    100% { opacity: 0.35; }
+}
+.gh-shimmer { width: 100%; }
+.gh-shimmer-row { display: flex; align-items: flex-start; gap: 8px; }
+.gh-shimmer-label { flex: 0 0 24px; }
+.gh-shimmer-blocks { display: flex; gap: 3px; flex: 1; }
+.gh-shimmer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    animation: gh-shimmer-wave 1.4s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+}
+.gh-shimmer-col::before,
+.gh-shimmer-col::after,
+.gh-shimmer-col > * {
+    content: '';
+    display: block;
+}
+.gh-shimmer-col {
+    height: calc(7 * 11px + 6 * 3px);
+    width: 11px;
+    border-radius: 2px;
+    background: var(--card-border);
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(17,17,17,0.12) 0px,
+        rgba(17,17,17,0.12) 11px,
+        transparent 11px,
+        transparent 14px
+    );
+}
+
+/* GitHub Contribution Heatmap */
+.github-calendar-wrap {
+    margin-top: 24px;
+    overflow-x: auto;
+}
+
 /* Resume PDF download button — visible on mobile too */
 @media (max-width: 480px) {
     .hero-actions {
