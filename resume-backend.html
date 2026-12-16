@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ravi Kumar | Lead Backend Engineer — Resume</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Saira:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- v=2 -->
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      ::selection { background: #eb1d25; color: #f3eee3; }
+      :root {
+        --ink: #111111;
+        --muted: #6b6b6b;
+        --subtle: #6b6b6b;
+        --accent: #eb1d25;
+        --accent-soft: rgba(235,29,37,0.08);
+        --line: #ddd8ce;
+        --text-primary: var(--ink);
+        --text-secondary: var(--muted);
+        --border: var(--line);
+      }
+      body { background: #e8e3d8; color: var(--ink); font-family: "Lato", sans-serif; font-size: 16px; line-height: 1.5; padding: 28px 16px; }
+      .resume { width: min(900px, 100%); margin: 0 auto; padding: 42px 48px; background: #f3eee3; border: 1px solid var(--line); }
+      .header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 3px solid var(--accent); }
+      .name { color: var(--ink); font-size: 34px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.05; margin-bottom: 6px; }
+      .title { color: var(--accent); font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+      .title-secondary { color: var(--muted); font-size: 12px; margin-bottom: 9px; }
+      .contact { color: var(--muted); display: flex; flex-wrap: wrap; font-size: 12px; gap: 4px 10px; }
+      a { color: inherit; text-decoration: none; }
+      .contact a:hover, .company a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+      .contact span { color: var(--border); }
+      .section { margin-bottom: 27px; }
+      .section-title { color: var(--accent); font-family: "Saira", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.55px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
+      .summary { color: var(--muted); font-size: 14px; line-height: 1.6; }
+      .experience-item { break-inside: avoid; margin-bottom: 17px; }
+      .experience-item:last-child { margin-bottom: 0; }
+      .experience-header { align-items: baseline; display: flex; gap: 16px; justify-content: space-between; margin-bottom: 2px; }
+      .company { color: var(--ink); font-family: "Saira", sans-serif; font-size: 14px; font-weight: 700; line-height: 1.25; }
+      .company a { color: inherit; }
+      .date { color: var(--subtle); flex: 0 0 auto; font-family: "Saira", sans-serif; font-size: 10px; font-weight: 500; white-space: nowrap; }
+      .role { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+      .location { color: var(--subtle); font-size: 10px; margin-bottom: 6px; }
+      .experience-item ul { color: var(--muted); font-size: 14px; line-height: 1.5; margin-left: 18px; }
+      .experience-item li { margin-bottom: 4px; padding-left: 1px; }
+      strong { color: var(--ink); font-weight: 700; }
+      .stats { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; font-family: "Saira", sans-serif; font-size: 10px; }
+      .stat { background: var(--accent-soft); border: 1px solid rgba(235,29,37,0.2); border-radius: 999px; color: var(--ink); padding: 2px 8px; }
+      .stat-value { color: var(--accent); font-weight: 700; }
+      .skills-grid { display: grid; gap: 7px 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skill-row { align-items: baseline; display: flex; gap: 7px; }
+      .skill-label { color: var(--ink); flex: 0 0 112px; font-size: 12px; font-weight: 700; }
+      .skill-value { color: var(--muted); font-family: "Saira", sans-serif; font-size: 10px; line-height: 1.4; }
+      .education-item { align-items: baseline; display: flex; font-size: 12px; justify-content: space-between; }
+      .degree { font-weight: 700; } .school { color: var(--muted); }
+      .print-btn { background: var(--accent); border: 0; border-radius: 6px; color: #fff; cursor: pointer; font: 700 12px "Lato", sans-serif; padding: 10px 16px; position: fixed; right: 18px; top: 18px; }
+      .back-link { color: var(--muted); font-size: 12px; left: 18px; position: fixed; top: 18px; }
+      @page { size: A4; margin: 10mm; }
+      @media print {
+        body { background: #fff !important; font-size: 16px; line-height: 1.3; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .resume { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+        .print-btn, .back-link { display: none !important; }
+        .header { margin-bottom: 9px; padding-bottom: 6px; }
+        .name { font-size: 34px; margin-bottom: 2px; }
+        .title { font-size: 16px; margin-bottom: 1px; }
+        .title-secondary, .contact { font-size: 14px; margin-bottom: 3px; }
+        .contact { gap: 3px 6px; }
+        .section { margin-bottom: 10px; }
+        .section-title { font-size: 14px; margin-bottom: 4px; padding-bottom: 2px; }
+        .summary { font-size: 16px; line-height: 1.35; }
+        .experience-item { margin-bottom: 8px; }
+        .company { font-size: 16px; }
+        .date { font-size: 14px; }
+        .role { font-size: 14px; margin-bottom: 1px; }
+        .location { font-size: 14px; margin-bottom: 2px; }
+        .experience-item ul { font-size: 14px; line-height: 1.32; margin-left: 13px; }
+        .experience-item li { margin-bottom: 2px; }
+        .stats { font-size: 14px; gap: 3px; margin: 2px 0 3px; }
+        .stat { padding: 1px 5px; }
+        .skills-grid { gap: 3px 15px; }
+        .skill-label { flex-basis: 81px; font-size: 14px; }
+        .skill-value { font-size: 14px; }
+        .education-item { font-size: 14px; }
+      }
+      @media (max-width: 650px) {
+        body { background: #f3eee3; padding: 0; }
+        .resume { border: 0; padding: 26px 20px; }
+        .back-link { display: none; }
+        .name { font-size: 28px; }
+        .experience-header { align-items: flex-start; flex-direction: column; gap: 1px; }
+        .date { white-space: normal; }
+        .skills-grid { grid-template-columns: 1fr; }
+        .avail-banner { font-size: 11px; gap: 6px; padding: 8px 12px; }
+      }
+      .avail-banner { position: sticky; top: 0; z-index: 999; background: #eb1d25; color: #f3eee3; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 20px; font-family: "Saira", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; box-shadow: 0 2px 12px rgba(235,29,37,0.35); }
+      .avail-banner a { color: #f3eee3; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+      .avail-banner a:hover { opacity: 0.85; }
+      .avail-dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; flex-shrink: 0; animation: avail-pulse 1.6s ease-in-out infinite; }
+      @keyframes avail-pulse { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.6); } 50% { opacity: 0.7; transform: scale(1.3); box-shadow: 0 0 0 5px rgba(255,255,255,0); } }
+      @media print { .avail-banner { display: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="avail-banner">
+      <span class="avail-dot"></span>
+      Available for Work &mdash; Open to Lead Backend &amp; Full-Stack roles in Bengaluru or Remote
+      <a href="mailto:hey.ravikovind@gmail.com">Get in touch &rarr;</a>
+    </div>
+    <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+    <button class="print-btn" onclick="window.print()">Download PDF</button>
+
+    <div class="resume">
+
+      <!-- Header -->
+      <header class="header">
+        <h1 class="name">Ravi Kumar</h1>
+        <p class="title">Lead Backend Engineer | Python · Node.js · AI-Native Systems</p>
+        <p class="title-secondary">5+ Years · Microservices · Event-Driven · LLM Integration · Distributed Systems · Full-Stack</p>
+        <div class="contact">
+          <a href="mailto:hey.ravikovind@gmail.com">hey.ravikovind@gmail.com</a>
+          <span>|</span>
+          <a href="tel:+918433491441">+91 8433491441</a>
+          <span>|</span>
+          <a href="https://ravikovind.github.io" target="_blank">ravikovind.github.io</a>
+          <span>|</span>
+          <a href="https://linkedin.com/in/ravikovind" target="_blank">linkedin.com/in/ravikovind</a>
+          <span>|</span>
+          <a href="https://github.com/ravikovind" target="_blank">github.com/ravikovind</a>
+          <span>|</span>
+          Bengaluru, India
+        </div>
+      </header>
+
+      <!-- Summary -->
+      <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <p class="summary">Backend engineer with <strong>5+ years</strong> building and leading production systems — from event-driven microservices processing <strong>80K+ orders</strong> to AI-native platforms integrating LLMs, real-time data pipelines, and intelligent automation. Proven founding engineer experience owning architecture, infrastructure, and delivery across multiple products end-to-end. Strong hands-on expertise in <strong>Python (FastAPI)</strong>, <strong>Node.js</strong>, <strong>Flutter</strong>, distributed systems (Kafka, Redis, PostgreSQL), and <strong>AI/LLM integration</strong>. Comfortable leading engineering decisions, mentoring teams, and shipping from zero to production in fast-moving startup environments.</p>
+      </section>
+
+      <!-- Experience -->
+      <section class="section">
+        <h2 class="section-title">Professional Experience</h2>
+
+        <!-- Voltvave -->
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">Voltvave Innovations Pvt Ltd</span>
+            <span class="date">Mar 2025 — Jul 2026</span>
+          </div>
+          <p class="role">Founding Engineer</p>
+          <p class="location">Bengaluru, Karnataka, India</p>
+
+          <p class="role" style="margin-top:8px">
+            Tredye
+            <a href="https://tredye.com" title="Web" style="color:var(--text-secondary);margin-left:6px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+          </p>
+          <p class="location" style="margin-top:2px">Real-Time Market Intelligence Platform · Python · FastAPI · Kafka · PostgreSQL · Redis · Next.js · Aug 2025 — Jan 2026</p>
+          <ul>
+            <li>Architected and built a <strong>12-service event-driven microservices system</strong> in <strong>Python</strong> — services spanning data ingestion, stream processing, anomaly detection, alert dispatch, and user delivery, each independently deployable and horizontally scalable.</li>
+            <li>Designed and implemented <strong>FastAPI</strong> services for the alert engine and REST APIs — async request handling, Pydantic-validated schemas, dependency injection, and OpenAPI documentation used by frontend and downstream consumers.</li>
+            <li>Built <strong>Kafka</strong>-based stream pipelines for high-throughput market data ingestion, <strong>Redis</strong> for sub-millisecond indicator state and Pub/Sub fan-out, and <strong>PostgreSQL</strong> with time-series partitioning for durable historical storage.</li>
+            <li>Implemented an <strong>AI prediction layer</strong> augmenting live data with real-time news feeds and technical indicators (<strong>RSI, RSI divergence, OI, MACD</strong>) to forecast market moves — signals auto-broadcast to <strong>Telegram</strong> and surfaced on a <strong>Next.js</strong> dashboard via Redis Pub/Sub.</li>
+          </ul>
+
+          <p class="role" style="margin-top:8px">
+            MCPVave
+            <a href="https://mcpvave.voltvave.com/public/index.html" title="Web" style="color:var(--text-secondary);margin-left:6px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </p>
+          <p class="location" style="margin-top:2px">AI-Native MCP Client · LLM Integration · SSE · STDIO · 6 platforms</p>
+          <ul>
+            <li>Built a production <strong>Model Context Protocol (MCP)</strong> client integrating multiple LLM providers — engineered a provider-agnostic routing layer handling prompt engineering, multi-turn context management, and structured output parsing from a single interface.</li>
+            <li>Designed a pure transport abstraction — <strong>SSE</strong> for web/mobile and <strong>STDIO</strong> for desktop — decoupling protocol from platform; validated against multiple real MCP servers across diverse tool schemas.</li>
+            <li>Published shared packages for MCP transport and LLM-provider communication, enabling reuse across the Voltvave product suite and demonstrating modular, library-first backend design.</li>
+          </ul>
+
+          <p class="role" style="margin-top:8px">
+            Zoober
+            <a href="https://zoober.in" title="Web App" style="color:var(--text-secondary);margin-left:6px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            <a href="https://play.google.com/store/apps/details?id=com.voltvave.app" title="Play Store" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M3.6097 1.814L13.793 12L3.6108 22.186C3.4178 22.105 3.2487 21.962 3.1356 21.767C3.0474 21.614 3.001 21.442 3.001 21.266V2.735C3.001 2.321 3.2519 1.966 3.6097 1.814ZM14.5 12.707L16.802 15.009L5.865 21.342L14.5 12.707ZM17.699 9.509L20.506 11.135C20.984 11.411 21.147 12.023 20.871 12.501C20.783 12.652 20.657 12.778 20.506 12.866L17.698 14.491L15.207 12L17.699 9.509ZM5.865 2.658L16.803 8.99L14.5 11.293L5.865 2.658Z"/></svg></a>
+            <a href="https://apps.apple.com/in/app/zoober-buy-book-delivery/id6742256589" title="App Store" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M11.6734 7.222C10.7974 7.222 9.4414 6.226 8.0134 6.262C6.1294 6.286 4.4014 7.354 3.4294 9.046C1.4734 12.442 2.9254 17.458 4.8334 20.218C5.7694 21.562 6.8734 23.074 8.3374 23.026C9.7414 22.966 10.2694 22.114 11.9734 22.114C13.6654 22.114 14.1454 23.026 15.6334 22.99C17.1454 22.966 18.1054 21.622 19.0294 20.266C20.0974 18.706 20.5414 17.194 20.5654 17.11C20.5294 17.098 17.6254 15.982 17.5894 12.622C17.5654 9.814 19.8814 8.47 19.9894 8.41C18.6694 6.478 16.6414 6.262 15.9334 6.214C14.0854 6.07 12.5374 7.222 11.6734 7.222ZM14.7934 4.39C15.5734 3.454 16.0894 2.146 15.9454 0.85C14.8294 0.898 13.4854 1.594 12.6814 2.53C11.9614 3.358 11.3374 4.69 11.5054 5.962C12.7414 6.058 14.0134 5.326 14.7934 4.39Z"/></svg></a>
+          </p>
+          <p class="location" style="margin-top:2px">Multi-segment commerce platform · Node.js · JavaScript · Firebase · REST APIs · CI/CD</p>
+          <ul>
+            <li>Owned full-stack delivery of a multi-segment commerce platform (customer, merchant, rider, admin, CRM) — sole engineer responsible for backend APIs, cloud infrastructure, database design, and production operations.</li>
+            <li>Built <strong>Node.js</strong> services in <strong>JavaScript</strong> handling real-time order lifecycle, rider-location tracking via WebSocket, and push notifications via <strong>FCM</strong> — with <strong>Firebase Remote Config</strong> for runtime feature flags across segments.</li>
+            <li>Designed and maintained <strong>CI/CD pipelines</strong> with GitHub Actions — automated builds, environment promotion, versioning, and simultaneous multi-platform deployments.</li>
+          </ul>
+        </div>
+
+        <!-- TingTing -->
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">TingTing
+              <a href="https://apps.apple.com/in/app/tingting-groceries-in-mins/id6464051281" title="App Store" style="color:var(--text-secondary);margin-left:8px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M11.6734 7.222C10.7974 7.222 9.4414 6.226 8.0134 6.262C6.1294 6.286 4.4014 7.354 3.4294 9.046C1.4734 12.442 2.9254 17.458 4.8334 20.218C5.7694 21.562 6.8734 23.074 8.3374 23.026C9.7414 22.966 10.2694 22.114 11.9734 22.114C13.6654 22.114 14.1454 23.026 15.6334 22.99C17.1454 22.966 18.1054 21.622 19.0294 20.266C20.0974 18.706 20.5414 17.194 20.5654 17.11C20.5294 17.098 17.6254 15.982 17.5894 12.622C17.5654 9.814 19.8814 8.47 19.9894 8.41C18.6694 6.478 16.6414 6.262 15.9334 6.214C14.0854 6.07 12.5374 7.222 11.6734 7.222ZM14.7934 4.39C15.5734 3.454 16.0894 2.146 15.9454 0.85C14.8294 0.898 13.4854 1.594 12.6814 2.53C11.9614 3.358 11.3374 4.69 11.5054 5.962C12.7414 6.058 14.0134 5.326 14.7934 4.39Z"/></svg></a>
+              <a href="https://play.google.com/store/apps/details?id=com.tingtingnow.app" title="Play Store" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M3.6097 1.814L13.793 12L3.6108 22.186C3.4178 22.105 3.2487 21.962 3.1356 21.767C3.0474 21.614 3.001 21.442 3.001 21.266V2.735C3.001 2.321 3.2519 1.966 3.6097 1.814ZM14.5 12.707L16.802 15.009L5.865 21.342L14.5 12.707ZM17.699 9.509L20.506 11.135C20.984 11.411 21.147 12.023 20.871 12.501C20.783 12.652 20.657 12.778 20.506 12.866L17.698 14.491L15.207 12L17.699 9.509ZM5.865 2.658L16.803 8.99L14.5 11.293L5.865 2.658Z"/></svg></a>
+            </span>
+            <span class="date">Aug 2022 — Mar 2025</span>
+          </div>
+          <p class="role">Founding Engineer</p>
+          <p class="location">Bengaluru, Karnataka, India · Multi-store grocery delivery platform</p>
+          <div class="stats">
+            <span class="stat"><span class="stat-value">35+</span> Stores</span>
+            <span class="stat"><span class="stat-value">80K+</span> Orders</span>
+            <span class="stat"><span class="stat-value">30K+</span> Users</span>
+            <span class="stat"><span class="stat-value">₹1.5Cr+</span> GMV</span>
+          </div>
+          <ul>
+            <li>As founding engineer, architected and owned the full backend for a live grocery delivery platform — REST APIs, real-time order state machine, rider-location WebSocket streams, and all infrastructure — serving <strong>30K+ users</strong> and processing <strong>80K+ orders</strong>.</li>
+            <li>Designed event-driven order lifecycle with real-time WebSocket streams for order state and GPS tracking — built for reliability under concurrent multi-store, multi-rider conditions.</li>
+            <li>Integrated <strong>Firebase Auth</strong>, <strong>FCM</strong> for multi-party push notifications (customer, merchant, rider), <strong>Crashlytics</strong> for production stability, and <strong>Remote Config</strong> for runtime feature flags across 35+ store segments.</li>
+            <li>Owned database schema design, query optimization, and all production operations — versioned migrations, monitoring, and incident response as the sole backend engineer.</li>
+            <li>Designed and versioned <strong>REST APIs</strong> consumed by four client apps simultaneously — enforced consistent contract design, auth middleware, and error response standards across all surfaces.</li>
+          </ul>
+        </div>
+
+        <!-- Workrush -->
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">Workrush</span>
+            <span class="date">Jun 2021 — Aug 2022</span>
+          </div>
+          <p class="role">Software Engineer (Remote)</p>
+          <p class="location"><a href="https://workrush.co.uk" target="_blank" style="color:var(--text-secondary);">workrush.co.uk</a> · UK–India distributed team</p>
+          <ul>
+            <li>Contributed to backend API development and integrations in an agile cross-functional team, shipping <strong>15+ releases</strong> across a consumer platform.</li>
+            <li>Gained early exposure to production debugging, API contract design, and distributed team delivery across UK–India time zones.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Open Source -->
+      <section class="section">
+        <h2 class="section-title">Open Source</h2>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">snap-x
+              <a href="https://github.com/ravikovind/snap-x" title="GitHub" style="color:var(--text-secondary);margin-left:8px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
+              <a href="https://snap-x-flame.vercel.app" title="snap-x-flame.vercel.app" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            </span>
+            <span class="date">Aug 2026 — Present</span>
+          </div>
+          <p class="location" style="margin-top:2px">Claude Code skill · CLI · MCP server · JavaScript · Satori · Node.js</p>
+          <ul>
+            <li>Built a <strong>Claude Code plugin</strong>, CLI, and <strong>MCP server</strong> that generates pixel-perfect branded social media graphics (OG cards, thumbnails, covers, store assets) from a repo, URL, or brief — renders self-contained <strong>Satori</strong> design files to exact-size PNGs with no browser, with danger-zone overlays and multi-agent support (Claude, Codex, Cursor, Windsurf).</li>
+          </ul>
+        </div>
+
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">Open Notifier
+              <a href="https://open-notifier.io" title="open-notifier.io" style="color:var(--text-secondary);margin-left:8px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            </span>
+            <span class="date">May 2026 — Jun 2026</span>
+          </div>
+          <p class="location" style="margin-top:2px">Self-hostable multi-tenant notification infrastructure · Node.js · TypeScript · PostgreSQL · BullMQ · Valkey · MCP</p>
+          <ul>
+            <li>Built a self-hostable, multi-tenant push-notification platform with <strong>MCP</strong> support for AI-agent-initiated notification workflows — stateless API, MCP, and worker processes with BullMQ/Valkey async delivery and independent horizontal scaling.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-row"><span class="skill-label">Backend:</span><span class="skill-value">Node.js, Express, FastAPI, REST APIs, WebSockets, Microservices, Event-Driven Architecture</span></div>
+          <div class="skill-row"><span class="skill-label">Mobile &amp; Frontend:</span><span class="skill-value">Flutter, BLoC, Hive, iOS, Android, Cross-Platform, React, Next.js, Tailwind CSS, Responsive UI</span></div>
+          <div class="skill-row"><span class="skill-label">Databases:</span><span class="skill-value">PostgreSQL, MongoDB, Redis, Valkey, PostGIS, Prisma, Query Optimization</span></div>
+          <div class="skill-row"><span class="skill-label">System Design:</span><span class="skill-value">Kafka, BullMQ, Distributed Systems, Real-Time Processing, High Availability</span></div>
+          <div class="skill-row"><span class="skill-label">Cloud &amp; Infra:</span><span class="skill-value">AWS (EC2, S3, CloudFront), GCP, OCI, Docker, NGINX, Linux, CI/CD</span></div>
+          <div class="skill-row"><span class="skill-label">AI &amp; Agent Infra:</span><span class="skill-value">Model Context Protocol (MCP), LLM Integration, SSE, STDIO, Claude, GPT, Gemini</span></div>
+          <div class="skill-row"><span class="skill-label">Languages:</span><span class="skill-value">JavaScript, Python, Dart</span></div>
+          <div class="skill-row"><span class="skill-label">Dev Tools:</span><span class="skill-value">Git, GitHub, Claude Code, GitHub Copilot</span></div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="education-item">
+          <div>
+            <span class="degree">Bachelor of Technology</span>
+            <span class="school"> — National Institute of Technology, Allahabad</span>
+            <span class="date">2017 — 2021</span>
+          </div>
+        </div>
+      </section>
+
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ravi Kumar | Senior Flutter Engineer — Resume</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Saira:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- v=2 -->
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      ::selection { background: #eb1d25; color: #f3eee3; }
+      :root {
+        --ink: #111111;
+        --muted: #6b6b6b;
+        --subtle: #6b6b6b;
+        --accent: #eb1d25;
+        --accent-soft: rgba(235,29,37,0.08);
+        --line: #ddd8ce;
+        --text-primary: var(--ink);
+        --text-secondary: var(--muted);
+        --border: var(--line);
+      }
+      body { background: #e8e3d8; color: var(--ink); font-family: "Lato", sans-serif; font-size: 16px; line-height: 1.5; padding: 28px 16px; }
+      .resume { width: min(900px, 100%); margin: 0 auto; padding: 42px 48px; background: #f3eee3; border: 1px solid var(--line); }
+      .header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 3px solid var(--accent); }
+      .name { color: var(--ink); font-size: 34px; font-weight: 900; letter-spacing: -0.8px; line-height: 1.05; margin-bottom: 6px; }
+      .title { color: var(--accent); font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+      .title-secondary { color: var(--muted); font-size: 12px; margin-bottom: 9px; }
+      .contact { color: var(--muted); display: flex; flex-wrap: wrap; font-size: 12px; gap: 4px 10px; }
+      a { color: inherit; text-decoration: none; }
+      .contact a:hover, .company a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+      .contact span { color: var(--border); }
+      .section { margin-bottom: 27px; }
+      .section-title { color: var(--accent); font-family: "Saira", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.55px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--line); }
+      .summary { color: var(--muted); font-size: 14px; line-height: 1.6; }
+      .experience-item { break-inside: avoid; margin-bottom: 17px; }
+      .experience-item:last-child { margin-bottom: 0; }
+      .experience-header { align-items: baseline; display: flex; gap: 16px; justify-content: space-between; margin-bottom: 2px; }
+      .company { color: var(--ink); font-family: "Saira", sans-serif; font-size: 14px; font-weight: 700; line-height: 1.25; }
+      .company a { color: inherit; }
+      .date { color: var(--subtle); flex: 0 0 auto; font-family: "Saira", sans-serif; font-size: 10px; font-weight: 500; white-space: nowrap; }
+      .role { color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+      .location { color: var(--subtle); font-size: 10px; margin-bottom: 6px; }
+      .experience-item ul { color: var(--muted); font-size: 14px; line-height: 1.5; margin-left: 18px; }
+      .experience-item li { margin-bottom: 4px; padding-left: 1px; }
+      strong { color: var(--ink); font-weight: 700; }
+      .stats { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 8px; font-family: "Saira", sans-serif; font-size: 10px; }
+      .stat { background: var(--accent-soft); border: 1px solid rgba(235,29,37,0.2); border-radius: 999px; color: var(--ink); padding: 2px 8px; }
+      .stat-value { color: var(--accent); font-weight: 700; }
+      .skills-grid { display: grid; gap: 7px 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skill-row { align-items: baseline; display: flex; gap: 7px; }
+      .skill-label { color: var(--ink); flex: 0 0 112px; font-size: 12px; font-weight: 700; }
+      .skill-value { color: var(--muted); font-family: "Saira", sans-serif; font-size: 10px; line-height: 1.4; }
+      .education-item { align-items: baseline; display: flex; font-size: 12px; justify-content: space-between; }
+      .degree { font-weight: 700; } .school { color: var(--muted); }
+      .print-btn { background: var(--accent); border: 0; border-radius: 6px; color: #fff; cursor: pointer; font: 700 12px "Lato", sans-serif; padding: 10px 16px; position: fixed; right: 18px; top: 18px; }
+      .back-link { color: var(--muted); font-size: 12px; left: 18px; position: fixed; top: 18px; }
+      @page { size: A4; margin: 10mm; }
+      @media print {
+        body { background: #fff !important; font-size: 16px; line-height: 1.3; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .resume { background: #fff !important; border: 0 !important; margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; }
+        .print-btn, .back-link { display: none !important; }
+        .header { margin-bottom: 9px; padding-bottom: 6px; }
+        .name { font-size: 34px; margin-bottom: 2px; }
+        .title { font-size: 16px; margin-bottom: 1px; }
+        .title-secondary, .contact { font-size: 14px; margin-bottom: 3px; }
+        .contact { gap: 3px 6px; }
+        .section { margin-bottom: 10px; }
+        .section-title { font-size: 14px; margin-bottom: 4px; padding-bottom: 2px; }
+        .summary { font-size: 16px; line-height: 1.35; }
+        .experience-item { margin-bottom: 8px; }
+        .company { font-size: 16px; }
+        .date { font-size: 14px; }
+        .role { font-size: 14px; margin-bottom: 1px; }
+        .location { font-size: 14px; margin-bottom: 2px; }
+        .experience-item ul { font-size: 14px; line-height: 1.32; margin-left: 13px; }
+        .experience-item li { margin-bottom: 2px; }
+        .stats { font-size: 14px; gap: 3px; margin: 2px 0 3px; }
+        .stat { padding: 1px 5px; }
+        .skills-grid { gap: 3px 15px; }
+        .skill-label { flex-basis: 81px; font-size: 14px; }
+        .skill-value { font-size: 14px; }
+        .education-item { font-size: 14px; }
+      }
+      @media (max-width: 650px) {
+        body { background: #f3eee3; padding: 0; }
+        .resume { border: 0; padding: 26px 20px; }
+        .back-link { display: none; }
+        .name { font-size: 28px; }
+        .experience-header { align-items: flex-start; flex-direction: column; gap: 1px; }
+        .date { white-space: normal; }
+        .skills-grid { grid-template-columns: 1fr; }
+        .avail-banner { font-size: 11px; gap: 6px; padding: 8px 12px; }
+      }
+      .avail-banner { position: sticky; top: 0; z-index: 999; background: #eb1d25; color: #f3eee3; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 20px; font-family: "Saira", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; box-shadow: 0 2px 12px rgba(235,29,37,0.35); }
+      .avail-banner a { color: #f3eee3; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+      .avail-banner a:hover { opacity: 0.85; }
+      .avail-dot { width: 8px; height: 8px; background: #fff; border-radius: 50%; flex-shrink: 0; animation: avail-pulse 1.6s ease-in-out infinite; }
+      @keyframes avail-pulse { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.6); } 50% { opacity: 0.7; transform: scale(1.3); box-shadow: 0 0 0 5px rgba(255,255,255,0); } }
+      @media print { .avail-banner { display: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="avail-banner">
+      <span class="avail-dot"></span>
+      Available for Work &mdash; Open to Senior Flutter &amp; Mobile roles in Bengaluru or Remote
+      <a href="mailto:hey.ravikovind@gmail.com">Get in touch &rarr;</a>
+    </div>
+    <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
+    <button class="print-btn" onclick="window.print()">Download PDF</button>
+
+    <div class="resume">
+
+      <!-- Header -->
+      <header class="header">
+        <h1 class="name">Ravi Kumar</h1>
+        <p class="title">Senior Flutter Engineer | Mobile, Cross-Platform &amp; Full-Stack</p>
+        <p class="title-secondary">5+ Years · Android · iOS · Web · Desktop · BLoC · Firebase · Dart · Node.js · Python</p>
+        <div class="contact">
+          <a href="mailto:hey.ravikovind@gmail.com">hey.ravikovind@gmail.com</a>
+          <span>|</span>
+          <a href="tel:+918433491441">+91 8433491441</a>
+          <span>|</span>
+          <a href="https://ravikovind.github.io" target="_blank">ravikovind.github.io</a>
+          <span>|</span>
+          <a href="https://linkedin.com/in/ravikovind" target="_blank">linkedin.com/in/ravikovind</a>
+          <span>|</span>
+          <a href="https://github.com/ravikovind" target="_blank">github.com/ravikovind</a>
+          <span>|</span>
+          Bengaluru, India
+        </div>
+      </header>
+
+      <!-- Summary -->
+      <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <p class="summary">Flutter engineer with <strong>5+ years</strong> shipping cross-platform mobile and desktop applications from zero to production. Owned end-to-end Flutter ecosystems — customer, merchant, rider, and admin apps — serving <strong>30K+ users</strong> and processing <strong>80K+ orders</strong> in live commerce platforms. Deep expertise in <strong>BLoC</strong> state management, <strong>Firebase</strong> suite, modular package architecture, and real-time data flows. Published open-source Flutter icon packages on pub.dev with ~10K downloads/week. Comfortable owning architecture decisions, mentoring on patterns, and contributing to a Flutter Community of Practice.</p>
+      </section>
+
+      <!-- Experience -->
+      <section class="section">
+        <h2 class="section-title">Professional Experience</h2>
+
+        <!-- Voltvave -->
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">Voltvave Innovations Pvt Ltd</span>
+            <span class="date">Mar 2025 — Jul 2026</span>
+          </div>
+          <p class="role">Founding Engineer</p>
+          <p class="location">Bengaluru, Karnataka, India</p>
+
+          <p class="role" style="margin-top:8px">
+            Zoober
+            <a href="https://zoober.in" title="Web App" style="color:var(--text-secondary);margin-left:6px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            <a href="https://play.google.com/store/apps/details?id=com.voltvave.app" title="Play Store" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M3.6097 1.814L13.793 12L3.6108 22.186C3.4178 22.105 3.2487 21.962 3.1356 21.767C3.0474 21.614 3.001 21.442 3.001 21.266V2.735C3.001 2.321 3.2519 1.966 3.6097 1.814ZM14.5 12.707L16.802 15.009L5.865 21.342L14.5 12.707ZM17.699 9.509L20.506 11.135C20.984 11.411 21.147 12.023 20.871 12.501C20.783 12.652 20.657 12.778 20.506 12.866L17.698 14.491L15.207 12L17.699 9.509ZM5.865 2.658L16.803 8.99L14.5 11.293L5.865 2.658Z"/></svg></a>
+            <a href="https://apps.apple.com/in/app/zoober-buy-book-delivery/id6742256589" title="App Store" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M11.6734 7.222C10.7974 7.222 9.4414 6.226 8.0134 6.262C6.1294 6.286 4.4014 7.354 3.4294 9.046C1.4734 12.442 2.9254 17.458 4.8334 20.218C5.7694 21.562 6.8734 23.074 8.3374 23.026C9.7414 22.966 10.2694 22.114 11.9734 22.114C13.6654 22.114 14.1454 23.026 15.6334 22.99C17.1454 22.966 18.1054 21.622 19.0294 20.266C20.0974 18.706 20.5414 17.194 20.5654 17.11C20.5294 17.098 17.6254 15.982 17.5894 12.622C17.5654 9.814 19.8814 8.47 19.9894 8.41C18.6694 6.478 16.6414 6.262 15.9334 6.214C14.0854 6.07 12.5374 7.222 11.6734 7.222ZM14.7934 4.39C15.5734 3.454 16.0894 2.146 15.9454 0.85C14.8294 0.898 13.4854 1.594 12.6814 2.53C11.9614 3.358 11.3374 4.69 11.5054 5.962C12.7414 6.058 14.0134 5.326 14.7934 4.39Z"/></svg></a>
+          </p>
+          <p class="location" style="margin-top:2px">Multi-segment commerce platform · Flutter · BLoC · Firebase · go_router · mason</p>
+          <ul>
+            <li>Owned <strong>5 Flutter applications</strong> (customer, merchant, rider, admin, CRM) across <strong>Android, iOS, web, and desktop</strong> from architecture to Play Store / App Store release, as the sole mobile engineer.</li>
+            <li>Designed a modular, <strong>package-based Dart codebase</strong> separating feature modules, shared UI components, and infrastructure packages — enabling independent development and clean cross-app reuse.</li>
+            <li>Implemented <strong>BLoC</strong> state management throughout — event-driven order lifecycle, real-time rider-location streams via WebSocket, and offline-capable local state with <strong>Hive</strong>.</li>
+            <li>Integrated <strong>Firebase Auth</strong>, <strong>FCM</strong> (push notifications for order updates), <strong>Crashlytics</strong> (crash monitoring), and <strong>Remote Config</strong> (feature flags and runtime configuration).</li>
+            <li>Used <strong>go_router</strong> for declarative navigation and <strong>mason</strong> bricks for consistent code generation across feature modules.</li>
+            <li>Built and maintained <strong>CI/CD pipelines</strong> with GitHub Actions for automated builds, versioning, signing, and simultaneous Android + iOS deployments.</li>
+          </ul>
+
+          <p class="role" style="margin-top:8px">
+            MCPVave
+            <a href="https://mcpvave.voltvave.com/public/index.html" title="Web" style="color:var(--text-secondary);margin-left:6px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </p>
+          <p class="location" style="margin-top:2px">Cross-platform Flutter MCP client · Flutter · Dart · SSE · STDIO · 6 platforms</p>
+          <ul>
+            <li>Built a cross-platform <strong>Flutter</strong> client for the Model Context Protocol (MCP) supporting <strong>Android, iOS, macOS, Windows, Linux, and Web</strong> — covering all 6 Flutter targets from a single codebase.</li>
+            <li>Designed a pure transport abstraction layer — <strong>SSE</strong> for web/mobile and <strong>STDIO</strong> for desktop — decoupling protocol from platform; validated against multiple real MCP servers.</li>
+            <li>Engineered a provider-agnostic <strong>LLM routing layer</strong> handling prompt engineering, multi-turn context management, and structured output parsing across multiple LLM providers from a single interface.</li>
+            <li>Designed and published shared <strong>Dart packages</strong> for MCP transport and LLM-provider communication, persistent session state via <strong>hydrated_bloc</strong>, reused across the Voltvave product suite.</li>
+          </ul>
+
+          <p class="role" style="margin-top:8px">
+            Tredye
+            <a href="https://tredye.com" title="Web" style="color:var(--text-secondary);margin-left:6px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+          </p>
+          <p class="location" style="margin-top:2px">Real-Time Market Monitoring · Python · FastAPI · Kafka · PostgreSQL · Redis · Next.js · Aug 2025 — Jan 2026</p>
+          <ul>
+            <li>Architected a <strong>12-service event-driven system</strong> that ingests, processes, detects anomalies, and delivers alerts on live market data — demonstrating full-stack ownership beyond mobile.</li>
+            <li>Built Kafka-based stream pipelines for high-throughput event ingestion, Redis for sub-millisecond state lookups, and PostgreSQL with time-series partitioning for durable historical storage.</li>
+            <li>Built an <strong>AI prediction layer</strong> augmenting live data with news and indicators (<strong>RSI, OI, MACD</strong>, divergence) to forecast market moves — signals auto-broadcast to <strong>Telegram</strong> and surfaced on a <strong>Next.js</strong> dashboard via <strong>Redis Pub/Sub</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- TingTing -->
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">TingTing
+              <a href="https://apps.apple.com/in/app/tingting-groceries-in-mins/id6464051281" title="App Store" style="color:var(--text-secondary);margin-left:8px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M11.6734 7.222C10.7974 7.222 9.4414 6.226 8.0134 6.262C6.1294 6.286 4.4014 7.354 3.4294 9.046C1.4734 12.442 2.9254 17.458 4.8334 20.218C5.7694 21.562 6.8734 23.074 8.3374 23.026C9.7414 22.966 10.2694 22.114 11.9734 22.114C13.6654 22.114 14.1454 23.026 15.6334 22.99C17.1454 22.966 18.1054 21.622 19.0294 20.266C20.0974 18.706 20.5414 17.194 20.5654 17.11C20.5294 17.098 17.6254 15.982 17.5894 12.622C17.5654 9.814 19.8814 8.47 19.9894 8.41C18.6694 6.478 16.6414 6.262 15.9334 6.214C14.0854 6.07 12.5374 7.222 11.6734 7.222ZM14.7934 4.39C15.5734 3.454 16.0894 2.146 15.9454 0.85C14.8294 0.898 13.4854 1.594 12.6814 2.53C11.9614 3.358 11.3374 4.69 11.5054 5.962C12.7414 6.058 14.0134 5.326 14.7934 4.39Z"/></svg></a>
+              <a href="https://play.google.com/store/apps/details?id=com.tingtingnow.app" title="Play Store" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M3.6097 1.814L13.793 12L3.6108 22.186C3.4178 22.105 3.2487 21.962 3.1356 21.767C3.0474 21.614 3.001 21.442 3.001 21.266V2.735C3.001 2.321 3.2519 1.966 3.6097 1.814ZM14.5 12.707L16.802 15.009L5.865 21.342L14.5 12.707ZM17.699 9.509L20.506 11.135C20.984 11.411 21.147 12.023 20.871 12.501C20.783 12.652 20.657 12.778 20.506 12.866L17.698 14.491L15.207 12L17.699 9.509ZM5.865 2.658L16.803 8.99L14.5 11.293L5.865 2.658Z"/></svg></a>
+            </span>
+            <span class="date">Aug 2022 — Mar 2025</span>
+          </div>
+          <p class="role">Founding Engineer</p>
+          <p class="location">Bengaluru, Karnataka, India · Multi-store grocery delivery platform</p>
+          <div class="stats">
+            <span class="stat"><span class="stat-value">35+</span> Stores</span>
+            <span class="stat"><span class="stat-value">80K+</span> Orders</span>
+            <span class="stat"><span class="stat-value">30K+</span> Users</span>
+            <span class="stat"><span class="stat-value">₹1.5Cr+</span> GMV</span>
+          </div>
+          <ul>
+            <li>Owned the full Flutter application suite — customer, merchant, rider, and operations apps — across <strong>Android, iOS, web, and desktop</strong>, covering architecture, state management, and all production release cycles independently.</li>
+            <li>Architected <strong>BLoC</strong>-driven real-time order-state and rider-location flows using WebSocket streams, with <strong>Hive</strong> for offline-capable persistence in the customer and rider apps.</li>
+            <li>Integrated <strong>Firebase Auth</strong> for authentication, <strong>FCM</strong> for order-status push notifications across customer and merchant apps, <strong>Crashlytics</strong> for production stability monitoring, and <strong>Remote Config</strong> for runtime feature toggling across 35+ store segments.</li>
+            <li>Applied <strong>l10n / intl</strong> for multi-language support and <strong>mason</strong> bricks for feature scaffolding consistency across the team.</li>
+            <li>Handled all backend API integrations using <strong>dio</strong> — custom interceptors for auth token injection, error normalization, and request/response logging across all app surfaces.</li>
+            <li>Managed simultaneous Android (Play Store) and iOS (App Store) release pipelines — versioning, signing, staged rollouts — as the sole mobile engineer across all four apps.</li>
+          </ul>
+        </div>
+
+        <!-- Workrush -->
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">Workrush</span>
+            <span class="date">Jun 2021 — Aug 2022</span>
+          </div>
+          <p class="role">Software Engineer (Remote)</p>
+          <p class="location"><a href="https://workrush.co.uk" target="_blank" style="color:var(--text-secondary);">workrush.co.uk</a> · UK–India distributed team</p>
+          <ul>
+            <li>Built and shipped consumer Flutter applications, delivering <strong>15+ releases</strong> across Android and iOS in an agile cross-functional team.</li>
+            <li>Contributed backend API integrations, production debugging, and release planning — first exposure to full product delivery across mobile platforms.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Open Source -->
+      <section class="section">
+        <h2 class="section-title">Open Source — Flutter</h2>
+        <div class="experience-item">
+          <div class="experience-header">
+            <span class="company">flutter_lucide &amp; flutter_lucide_animated
+              <a href="https://pub.dev/packages/flutter_lucide" title="pub.dev" style="color:var(--text-secondary);margin-left:8px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M3 10H2V4.003C2 3.449 2.455 3 2.992 3h18.016C21.556 3 22 3.438 22 4.003V10h-1v10.002c0 .553-.455 1-1.007 1H4.007A1.001 1.001 0 0 1 3 20.002V10zm16 0H5v9h14v-9zM4 5v3h16V5H4zm5 7h6v2H9v-2z"/></svg></a>
+              <a href="https://pub.dev/packages/flutter_lucide_animated" title="pub.dev animated" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:currentColor;vertical-align:middle;"><path d="M3 10H2V4.003C2 3.449 2.455 3 2.992 3h18.016C21.556 3 22 3.438 22 4.003V10h-1v10.002c0 .553-.455 1-1.007 1H4.007A1.001 1.001 0 0 1 3 20.002V10zm16 0H5v9h14v-9zM4 5v3h16V5H4zm5 7h6v2H9v-2z"/></svg></a>
+              <a href="https://lucide-animated.com" title="lucide-animated.com" style="color:var(--text-secondary);margin-left:4px"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+            </span>
+            <span class="date">Jan 2024 — Present</span>
+          </div>
+          <div class="stats">
+            <span class="stat"><span class="stat-value">~10K</span> Downloads/week</span>
+            <span class="stat"><span class="stat-value">6</span> Platforms</span>
+            <span class="stat"><span class="stat-value">2</span> Packages</span>
+          </div>
+          <ul>
+            <li>Author and maintainer of two Flutter icon packages on pub.dev, supporting all 6 Flutter platforms (Android, iOS, Web, macOS, Windows, Linux).</li>
+            <li><em>flutter_lucide_animated</em> is featured in the <a href="https://lucide-animated.com" target="_blank" style="color:var(--accent)">lucide-animated</a> ecosystem alongside the reference React implementation.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-row"><span class="skill-label">Flutter &amp; Dart:</span><span class="skill-value">Flutter, Dart, BLoC / flutter_bloc, hydrated_bloc, Hive, go_router, dio, mason, build_runner, l10n / intl, Pub Package Development</span></div>
+          <div class="skill-row"><span class="skill-label">Mobile:</span><span class="skill-value">Android (Play Store), iOS (App Store), Web, Desktop, Release Management, Code Signing, Staged Rollouts, App Lifecycle</span></div>
+          <div class="skill-row"><span class="skill-label">Firebase:</span><span class="skill-value">Firebase Auth, Firestore, Cloud Messaging (FCM), Crashlytics, Remote Config, Analytics</span></div>
+          <div class="skill-row"><span class="skill-label">Architecture:</span><span class="skill-value">Modular Package Structure, BLoC Pattern, Event-Driven State, Real-Time WebSocket Streams, Clean Layer Separation</span></div>
+          <div class="skill-row"><span class="skill-label">Backend &amp; APIs:</span><span class="skill-value">Node.js, REST APIs, WebSockets, Microservices, Event-Driven (Kafka, BullMQ)</span></div>
+          <div class="skill-row"><span class="skill-label">Cloud &amp; CI/CD:</span><span class="skill-value">GitHub Actions, AWS (EC2, S3, CloudFront), GCP, OCI, Docker, NGINX, Linux</span></div>
+          <div class="skill-row"><span class="skill-label">Databases:</span><span class="skill-value">PostgreSQL, MongoDB, Redis, PostGIS, Prisma</span></div>
+          <div class="skill-row"><span class="skill-label">Languages:</span><span class="skill-value">Dart, JavaScript, Python</span></div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="education-item">
+          <div>
+            <span class="degree">Bachelor of Technology</span>
+            <span class="school"> — National Institute of Technology, Allahabad</span>
+            <span class="date">2017 — 2021</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="section">
+        <h2 class="section-title">Languages</h2>
+        <div class="education-item">
+          <div>
+            <span class="degree">Hindi</span><span class="school"> (Native)</span>
+            <span style="color:var(--border);margin:0 8px">|</span>
+            <span class="degree">English</span><span class="school"> (Professional)</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </body>
+</html>

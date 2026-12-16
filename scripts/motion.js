@@ -172,10 +172,18 @@
         });
     }
 
+    function muteSwarm() {
+        const sw = window[SWARM_KEY];
+        if (!sw) return;
+        const t = setInterval(() => {
+            if (sw.app && sw.app.sfx) { sw.app.sfx.setOn(false); clearInterval(t); }
+        }, 50);
+    }
+
     function tryStart(fab) {
         if (window[SWARM_KEY]) {
             swarmToggle();
-            setTimeout(() => syncUI(fab), 50);
+            setTimeout(() => { syncUI(fab); muteSwarm(); }, 50);
         } else {
             let attempts = 0;
             const poll = setInterval(() => {
@@ -183,7 +191,7 @@
                 if (window[SWARM_KEY]) {
                     clearInterval(poll);
                     swarmToggle();
-                    setTimeout(() => syncUI(fab), 50);
+                    setTimeout(() => { syncUI(fab); muteSwarm(); }, 50);
                 } else if (attempts > 30) {
                     clearInterval(poll);
                 }
@@ -230,11 +238,7 @@
 
         const saved = getSaved();
 
-        if (saved === null) {
-            // First visit: show prompt after page settles
-            syncUI(fab);
-            afterLoad(() => buildPrompt(fab));
-        } else if (saved === 'on') {
+        if (saved === null || saved === 'on') {
             // Returning visitor who said Yes: auto-start
             afterLoad(() => tryStart(fab));
         } else {

@@ -177,9 +177,13 @@
     <div class="background-glow top-left" aria-hidden="true"></div>
     <div class="background-glow bottom-right" aria-hidden="true"></div>
 
+    <a href="mailto:hey.ravikovind@gmail.com" class="avail-banner" role="banner" aria-label="Open to opportunities — Let's connect">
+      <span class="avail-left"><span class="avail-dot" aria-hidden="true"></span>Open to opportunities</span>
+      <span class="avail-cta">Let's connect <span aria-hidden="true">&rarr;</span></span>
+    </a>
     <header class="glass-header">
       <nav class="container" aria-label="Main navigation">
-        <a href="#" class="logo" aria-label="Ravi Kovind - Home">
+        <a href="#" class="logo logo-avatar" aria-label="Ravi Kovind - Home">
           <img src="assets/logo.jpg" alt="Ravi Kovind" />
         </a>
         <div class="nav-links">
@@ -204,8 +208,7 @@
         <div id="particle-bg" aria-hidden="true"></div>
         <div class="hero-content">
           <p class="hero-label">
-            <span class="label-dot"></span>
-            <span class="label-text">Open to Work</span>
+            <span class="label-text">Products from 0 → 1</span>
             <span class="label-sep">|</span>
             <span class="label-text">Founding Engineer</span>
             <span class="label-sep">|</span>
@@ -291,6 +294,7 @@
             </div>
           </div>
         </div>
+
       </section>
 
       <!-- About Section -->
@@ -1307,6 +1311,21 @@
       </style>
     </noscript>
 
+    <script>
+    (function() {
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.section-spacing, .section-title, .timeline-item, .project-card, .skill-category, .stat-card, .github-calendar-wrap').forEach(function(el, i) {
+          el.classList.add('reveal');
+          obs.observe(el);
+        });
+      });
+    })();
+    </script>
     <script src="scripts/main.js" defer></script>
     <script src="scripts/particles.js" defer></script>
     <script src="scripts/swarmline.js" defer></script>
